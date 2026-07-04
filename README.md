@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/gate.svg" width="120" alt="virgil" />
+<img src="assets/abandon-all-hope.png" width="160" alt="virgil" />
 
 # virgil
 
