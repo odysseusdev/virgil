@@ -1,0 +1,6 @@
+# ai configurations
+.claude/
+
+# hephaestus
+hephaestus.lock.yaml
+.hephaestus/

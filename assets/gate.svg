@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  viewBox="42 100 556 438">
+  <style>
+    :root {
+      --ink: #24273a;         /* outlines (macchiato base) */
+      --arch-face: #ffffff;        /* arch face */
+      --brick: #dfe3f3;       /* arch brick segments */
+      --pillar: #f8f9fd;        /* pillar shafts */
+      --pillar-hi: #ffffff;
+      --pillar-sh: #d6daf1;   /* shaft shadow strip */     /* column highlight strip */
+      --shade: #d9dcf5;         /* facets + cloud shadow */
+      --paper: #ffffff;       /* caps, bases, platform, clouds */
+      --sky-out: #c6a0f6; /* twilight edge (mauve) */
+      --sky-mid: #ee99a0;
+      --sky-in: #f5a97a;
+      --sun: #eed49f;      /* sun core */
+    }
+    /* colour classes only apply where custom properties are supported;
+       everywhere else the inline hex attributes take over */
+    @supports (fill: var(--v)) {
+      .s { stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+      .ink { fill: var(--ink); }
+      .arch-face { fill: var(--arch-face); }
+      .brick { fill: var(--brick); }
+      .pillar { fill: var(--pillar); }
+      .pillar-hi { fill: var(--pillar-hi); }
+      .pillar-sh { fill: var(--pillar-sh); }
+      .shade { fill: var(--shade); }
+      .paper { fill: var(--paper); }
+      .c-sky-out { fill: var(--sky-out); }
+      .c-sky-mid { fill: var(--sky-mid); }
+      .c-sky-in { fill: var(--sky-in); }
+      .c-sun { fill: var(--sun); }
+      .c-paper { fill: var(--paper); }
+      .c-brick { fill: var(--brick); }
+      .c-shade { fill: var(--shade); }
+      .st-brick { stroke: var(--brick); }
+    }
+  </style>
+
+  <defs>
+    <!-- left fence section, mirrored for right -->
+    <g id="fence">
+      <rect class="ink s" fill="#24273a" stroke="#24273a" stroke-width="5" stroke-linejoin="round"
+        stroke-linecap="round" x="106" y="480" width="72" height="52" />
+      <rect class="ink" fill="#24273a" x="98" y="370" width="90" height="12" rx="3" />
+      <g class="ink" fill="#24273a">
+        <rect x="109" y="348" width="7" height="139" />
+        <path d="M112.5 322 L120 348 L105 348 Z" />
+        <rect x="128" y="348" width="7" height="139" />
+        <path d="M131.5 322 L139 348 L124 348 Z" />
+        <rect x="147" y="348" width="7" height="139" />
+        <path d="M150.5 322 L158 348 L143 348 Z" />
+        <rect x="166" y="348" width="7" height="139" />
+        <path d="M169.5 322 L177 348 L162 348 Z" />
+      </g>
+      <rect class="ink" fill="#24273a" x="98" y="476" width="90" height="14" rx="3" />
+    </g>
+
+    <!-- left outer column, mirrored for right -->
+    <g id="colOuter">
+      <path class="paper s" fill="#ffffff" stroke="#24273a" stroke-width="5" stroke-linejoin="round"
+        stroke-linecap="round" d="M88 294 L104 328 L97 348 L79 348 L72 328 Z" />
+      <path class="shade" fill="#d9dcf5" d="M88 298 L100 328 L94 344 L88 344 Z" />
+      <rect class="paper s" fill="#ffffff" stroke="#24273a" stroke-width="5" stroke-linejoin="round"
+        stroke-linecap="round" x="62" y="344" width="52" height="16" rx="3" />
+      <rect class="pillar s" fill="#f8f9fd" stroke="#24273a" stroke-width="5"
+        stroke-linejoin="round" stroke-linecap="round" x="71" y="360" width="34" height="132" />
+      <rect class="pillar-hi" fill="#ffffff" x="76" y="366" width="8" height="120" rx="4" />
+      <rect class="pillar-sh" fill="#d6daf1" x="96" y="362" width="7" height="128" />
+      <rect class="paper s" fill="#ffffff" stroke="#24273a" stroke-width="5" stroke-linejoin="round"
+        stroke-linecap="round" x="62" y="488" width="52" height="17" rx="3" />
+    </g>
+
+    <!-- left main column, mirrored for right -->
+    <g id="colMain">
+      <path class="paper s" fill="#ffffff" stroke="#24273a" stroke-width="5" stroke-linejoin="round"
+        stroke-linecap="round" d="M202 172 L218 216 L218 224 L186 224 L186 216 Z" />
+      <path class="shade" fill="#d9dcf5" d="M202 178 L214 216 L214 224 L202 224 Z" />
+      <rect class="paper s" fill="#ffffff" stroke="#24273a" stroke-width="5" stroke-linejoin="round"
+        stroke-linecap="round" x="176" y="224" width="52" height="14" rx="3" />
+      <rect class="paper s" fill="#ffffff" stroke="#24273a" stroke-width="5" stroke-linejoin="round"
+        stroke-linecap="round" x="168" y="238" width="68" height="18" rx="3" />
+      <rect class="pillar s" fill="#f8f9fd" stroke="#24273a" stroke-width="5"
+        stroke-linejoin="round" stroke-linecap="round" x="178" y="256" width="48" height="244" />
+      <rect class="pillar-hi" fill="#ffffff" x="185" y="263" width="11" height="230" rx="5" />
+      <rect class="pillar-sh" fill="#d6daf1" x="213" y="258" width="10" height="240" />
+      <rect class="paper s" fill="#ffffff" stroke="#24273a" stroke-width="5" stroke-linejoin="round"
+        stroke-linecap="round" x="168" y="490" width="68" height="17" rx="3" />
+    </g>
+  </defs>
+
+  <!-- ===== background cloud stack ===== -->
+  <g id="clouds-back">
+    <g class="c-sky-out" fill="#c6a0f6">
+      <circle cx="320" cy="218" r="118" />
+      <circle cx="218" cy="272" r="88" />
+      <circle cx="422" cy="272" r="88" />
+      <circle cx="132" cy="340" r="64" />
+      <circle cx="508" cy="340" r="64" />
+      <rect x="68" y="310" width="504" height="200" />
+    </g>
+    <g class="c-sky-mid" fill="#ee99a0">
+      <circle cx="320" cy="240" r="103" />
+      <circle cx="226" cy="292" r="75" />
+      <circle cx="414" cy="292" r="75" />
+      <circle cx="142" cy="354" r="52" />
+      <circle cx="498" cy="354" r="52" />
+      <rect x="90" y="340" width="460" height="170" />
+    </g>
+    <g class="c-sky-in" fill="#f5a97a">
+      <circle cx="320" cy="302" r="88" />
+      <circle cx="240" cy="348" r="62" />
+      <circle cx="400" cy="348" r="62" />
+      <circle cx="152" cy="392" r="44" />
+      <circle cx="488" cy="392" r="44" />
+      <rect x="108" y="386" width="424" height="124" />
+    </g>
+    <g class="c-sun" fill="#eed49f">
+      <circle cx="320" cy="370" r="70" />
+      <circle cx="256" cy="402" r="48" />
+      <circle cx="384" cy="402" r="48" />
+      <rect x="182" y="402" width="276" height="108" />
+    </g>
+    <!-- small clouds seen through the arch -->
+    <g class="c-paper" fill="#ffffff">
+      <path
+        d="M300 288 q0-12 12-12 q3-11 16-11 q14 0 16 12 q11 2 11 11 q0 8-10 8 h-35 q-10 0-10-8 z" />
+      <path d="M286 330 q0-9 9-9 q3-8 12-8 q11 0 12 9 q8 1 8 8 q0 6-8 6 h-26 q-7 0-7-6 z" />
+    </g>
+  </g>
+
+  <!-- ===== white clouds (behind gate) ===== -->
+  <g id="clouds-white">
+    <!-- shadow: full cloud silhouette in shade -->
+    <g class="c-shade" fill="#d9dcf5">
+      <circle cx="250" cy="476" r="57" />
+      <circle cx="322" cy="454" r="68" />
+      <circle cx="394" cy="476" r="57" />
+      <circle cx="206" cy="498" r="35" />
+      <circle cx="438" cy="498" r="35" />
+      <rect x="192" y="476" width="256" height="40" rx="12" />
+    </g>
+    <!-- lit crowns: same cloud offset up and slightly left -->
+    <g class="c-paper" fill="#ffffff">
+      <circle cx="242" cy="442" r="46" />
+      <circle cx="314" cy="416" r="52" />
+      <circle cx="386" cy="446" r="45" />
+      <circle cx="200" cy="476" r="25" />
+      <circle cx="430" cy="478" r="24" />
+    </g>
+    <!-- white puff at the bottom front -->
+    <g class="c-paper" fill="#ffffff">
+      <circle cx="318" cy="502" r="24" />
+      <circle cx="288" cy="508" r="18" />
+      <circle cx="348" cy="508" r="18" />
+    </g>
+  </g>
+
+  <!-- ===== fences ===== -->
+  <g id="fences">
+    <use href="#fence" xlink:href="#fence" />
+    <use href="#fence" xlink:href="#fence" transform="matrix(-1,0,0,1,640,0)" />
+  </g>
+
+  <!-- ===== outer columns ===== -->
+  <g id="columns-outer">
+    <use href="#colOuter" xlink:href="#colOuter" />
+    <use href="#colOuter" xlink:href="#colOuter" transform="matrix(-1,0,0,1,640,0)" />
+  </g>
+
+  <!-- ===== arch ===== -->
+  <g id="arch">
+    <rect class="arch-face s" fill="#ffffff" stroke="#24273a" stroke-width="5"
+      stroke-linejoin="round" stroke-linecap="round" x="228" y="250" width="34" height="256" />
+    <rect class="arch-face s" fill="#ffffff" stroke="#24273a" stroke-width="5"
+      stroke-linejoin="round" stroke-linecap="round" x="378" y="250" width="34" height="256" />
+    <line x1="245" y1="258" x2="245" y2="500" class="st-brick" stroke="#dfe3f3" stroke-width="24"
+      stroke-dasharray="26 8" />
+    <line x1="395" y1="258" x2="395" y2="500" class="st-brick" stroke="#dfe3f3" stroke-width="24"
+      stroke-dasharray="26 8" />
+    <path class="arch-face s" fill="#ffffff" stroke="#24273a" stroke-width="5"
+      stroke-linejoin="round" stroke-linecap="round"
+      d="M228 252 A92 92 0 0 1 412 252 L378 252 A58 58 0 0 0 262 252 Z" />
+    <path d="M245 248 A75 77 0 0 1 395 255" fill="none" class="st-brick" stroke="#dfe3f3"
+      stroke-width="24" stroke-dasharray="22 8" />
+    <rect class="arch-face s" fill="#ffffff" stroke="#24273a" stroke-width="5"
+      stroke-linejoin="round" stroke-linecap="round" x="297" y="140" width="46" height="34" rx="3" />
+    <rect class="brick" fill="#dfe3f3" x="304" y="147" width="32" height="20" rx="2" />
+  </g>
+
+  <!-- ===== main columns ===== -->
+  <g id="columns-main">
+    <use href="#colMain" xlink:href="#colMain" />
+    <use href="#colMain" xlink:href="#colMain" transform="matrix(-1,0,0,1,640,0)" />
+  </g>
+
+  <!-- ===== base platform ===== -->
+  <g id="base">
+    <rect class="paper s" fill="#ffffff" stroke="#24273a" stroke-width="5" stroke-linejoin="round"
+      stroke-linecap="round" x="58" y="505" width="524" height="17" rx="3" />
+    <rect class="paper s" fill="#ffffff" stroke="#24273a" stroke-width="5" stroke-linejoin="round"
+      stroke-linecap="round" x="42" y="522" width="556" height="16" rx="3" />
+  </g>
+
+</svg>
