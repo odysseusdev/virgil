@@ -1,4 +1,4 @@
-# contributing
+# 🚪 contributing
 
 ## hospitium
 
