@@ -39,6 +39,8 @@ grant an abstract tool only when a step genuinely requires it:
 - `webfetch` — given a specific known url and needs to read that exact page, no open-ended search.
 - `delegate` — fans out an independent, narrowly-scoped subtask to run in parallel (e.g. multiple deep-dive research tasks that don't depend on each other); note a delegated subagent instance has no access to the calling agent's own declared skills, so the dispatch prompt must carry all necessary context and rules directly, not by reference to a skill.
 
+leaving `tools` empty or omitting it entirely is the sanctioned way to inherit every tool the harness offers, for when a step needs capability beyond the fixed abstract set above, such as MCP-provided tools. this is all-or-nothing — the agent trades away granular scoping in exchange for that broader reach — so reserve it for genuine gaps in the abstract set, not as a shortcut around picking the specific tools a step actually uses.
+
 ## body sections (required order)
 
 every agent body must contain these five sections, in this exact order — do not add, rename, or reorder:
