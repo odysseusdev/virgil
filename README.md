@@ -45,7 +45,7 @@ virgil/
 | `skill-creator` | creates a new canonical skill directory and content file from a description |
 | `skill-refiner` | updates an existing canonical skill file per requested changes              |
 
-#### research
+#### find
 
 | agent          | summary                                                             |
 | -------------- | ------------------------------------------------------------------- |
@@ -61,31 +61,66 @@ virgil/
 
 #### build
 
-| agent           | summary                                                     |
-| --------------- | ------------------------------------------------------------ |
-| `web-developer` | implements React/web frontend work from a plan, decision, or prompt |
-| `cli-developer` | implements TypeScript CLI tools and publishable npm packages |
+| agent           | summary                                                                              |
+| --------------- | -------------------------------------------------------------------------------------- |
+| `web-developer` | implements React/web frontend work                                                   |
+| `cli-developer` | implements TypeScript CLI tools and publishable npm packages                         |
+| `tester`        | writes and runs verification tests beyond a developer's baseline coverage, optional  |
+| `reviewer`      | reads built code and issues an itemized, severity-rated review with a verdict        |
+| `documenter`    | updates repo-local documentation to reflect a finished, reviewed change              |
 
 ### pipeline
 
-the current chain, each stage handing its output to the next as a handoff:
+some agents are designed to work together in a pipeline, each stage handing its output to the next as a handoff:
 
 ```mermaid
+%%{init: {"flowchart": {"subGraphTitleMargin": {"top": 12, "bottom": 6}}}}%%
 flowchart LR
-  investigator["`**investigator**
-  *codebase evidence*`"] --> architect
-  researcher["`**researcher**
-  *external evidence*`"] --> architect
-  architect["`**architect**
-  *decisions*`"] --> planner
-  planner["`**planner**
-  *implementation plans*`"] --> webDeveloper
+  subgraph find[find]
+    investigator["`**investigator**
+    *codebase evidence*`"]
+    researcher["`**researcher**
+    *external evidence*`"]
+  end
+
+  subgraph plan[plan]
+    architect["`**architect**
+    *decisions*`"]
+    planner["`**planner**
+    *implementation plans*`"]
+  end
+
+  subgraph build[build]
+    webDeveloper["`**web-developer**
+    *react/web frontend*`"]
+    cliDeveloper["`**cli-developer**
+    *typescript cli/npm*`"]
+    tester["`**tester**
+    *verification tests, optional*`"]
+    reviewer["`**reviewer**
+    *severity-rated findings*`"]
+    documenter["`**documenter**
+    *repo-local docs*`"]
+  end
+
+  investigator --> architect
+  researcher --> architect
+  architect --> planner
+  planner --> webDeveloper
   planner --> cliDeveloper
-  webDeveloper["`**web-developer**
-  *react/web frontend*`"]
-  cliDeveloper["`**cli-developer**
-  *typescript cli/npm*`"]
+  webDeveloper -.-> tester
+  cliDeveloper -.-> tester
+  tester --> reviewer
+  reviewer --> documenter
+
+  style find stroke-dasharray: 5 5
+  style plan stroke-dasharray: 5 5
+  style build stroke-dasharray: 5 5
 ```
+
+reviewer may loop back to whichever build agent produced the code, until it approves, before handing off to documenter.
+
+other agents exist outside this shape too, like the meta ones that maintain this canon, or future one-offs built for a specific job.
 
 ### skills
 
@@ -95,7 +130,7 @@ the list grows too fast to keep mirrored here.
 
 the format both agents and skills follow (frontmatter fields, required sections, template tokens) is documented in [`skills/hephaestus/`](skills/hephaestus/) and enforced by the `*-creator` / `*-refiner` agents above.
 
-## 🕯️ using it
+## 🔧 using it
 
 ### with hephaestus
 

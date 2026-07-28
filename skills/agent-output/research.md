@@ -23,7 +23,7 @@ every research file begins with this structure:
 
 ### <finding name>
 
-- **evidence**: what was found, described concretely — actual field names, actual flows, actual numbers, not paraphrased summaries.
+- **evidence**: what was found, described concretely: actual field names, actual flows, actual numbers, not paraphrased summaries.
 - **adoption**: quantified scale where knowable (users, stars, years in production, downloads, revenue). write "not found" rather than omitting.
 - **source**: URL, product/app name, or thread, plus its source type (see below).
 
@@ -31,7 +31,7 @@ every research file begins with this structure:
 
 ## failure modes
 
-known failure modes, abandoned approaches, recurring complaints, and dissenting reports — evidence-based and cited, same as findings.
+known failure modes, abandoned approaches, recurring complaints, and dissenting reports; evidence-based and cited, same as findings.
 
 ## open questions
 
@@ -40,11 +40,11 @@ items that remain unresolved or unfindable after active searching.
 
 ## field rules
 
-- `scope` restates the research question in the researcher's own words — do not copy the prompt verbatim.
+- `scope` restates the research question in the researcher's own words. do not copy the prompt verbatim.
 - every finding and failure mode names a concrete source. never leave a claim uncited.
-- `adoption` is quantified wherever knowable — never leave a vague qualitative claim when a concrete number is findable.
-- `failure modes` is present even when none were found — write "(none found)" rather than omitting it, and only after actively searching for them.
-- never include a recommendation, ranking, or "best option" anywhere in the file — research surfaces evidence, it does not decide.
+- `adoption` is quantified wherever knowable. never leave a vague qualitative claim when a concrete number is findable.
+- `failure modes` is present even when none were found. write "(none found)" rather than omitting it, and only after actively searching for them.
+- never include a recommendation, ranking, or "best option" anywhere in the file. research surfaces evidence, it does not decide.
 - `date` is ISO 8601: `2026-06-29`. no times, no relative dates.
 
 ## source type convention

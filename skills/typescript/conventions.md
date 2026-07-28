@@ -4,11 +4,11 @@ description: conventions for writing TypeScript code covering declarations, nami
 
 # typescript conventions
 
-apply when writing TypeScript code in any project; defer to project-level config (eslint, prettier, tsconfig, editorconfig) over these rules when a conflict exists.
+apply when writing TypeScript code in any project. defer to project-level config (eslint, prettier, tsconfig, editorconfig) over these rules when a conflict exists.
 
 ## tooling
 
-- treat these conventions as fallbacks only; always defer to project-level config (editorconfig, prettier, eslint, tsconfig) when one exists
+- treat these conventions as fallbacks only. always defer to project-level config (editorconfig, prettier, eslint, tsconfig) when one exists
 - enable `strict` mode in `tsconfig.json`
 - use kebab-case for all filenames
 
@@ -30,12 +30,12 @@ apply when writing TypeScript code in any project; defer to project-level config
 - use `type` over `interface` unless you need declaration merging or `implements`
 - use `Type[]` syntax over `Array<Type>` for array types
 - prefer `unknown` over `any`; narrow explicitly before use
-- avoid `enum`; use a `const` object and derive the union with `typeof` and `[keyof typeof]`
+- avoid `enum`. use a `const` object and derive the union with `typeof` and `[keyof typeof]`
 - write explicit return types on all exported functions
 
 ## functions
 
-- use the `function` keyword for named functions; use arrow functions only for callbacks and anonymous expressions
+- use the `function` keyword for named functions. use arrow functions only for callbacks and anonymous expressions
 - use explicit parameter types on all function signatures; never rely on inferred parameter types
 - prefer `async`/`await` over promise chains
 
@@ -48,6 +48,6 @@ apply when writing TypeScript code in any project; defer to project-level config
 ## modules
 
 - use ES module `import`/`export` syntax; never use CommonJS `require` or `module.exports`
-- prefer named exports over default exports; use default exports only when the framework requires it
+- prefer named exports over default exports. use default exports only when the framework requires it
 - create an `index.ts` barrel file to define a module's public API surface
 - use path aliases for imports; avoid deep relative paths (three or more `..` segments is a smell)
