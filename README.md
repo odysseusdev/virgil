@@ -45,7 +45,7 @@ virgil/
 | `skill-creator` | creates a new canonical skill directory and content file from a description |
 | `skill-refiner` | updates an existing canonical skill file per requested changes              |
 
-#### find
+#### research
 
 | agent          | summary                                                             |
 | -------------- | ------------------------------------------------------------------- |
@@ -69,6 +69,13 @@ virgil/
 | `reviewer`      | reads built code and issues an itemized, severity-rated review with a verdict        |
 | `documenter`    | updates repo-local documentation to reflect a finished, reviewed change              |
 
+#### devops
+
+| agent                  | summary                                                                 |
+| ---------------------- | ----------------------------------------------------------------------- |
+| `work-item-writer`     | drafts Azure DevOps features, bugs and user stories as raw markdown     |
+| `release-notes-writer` | turns a version's work items file into business-facing release notes   |
+
 ### pipeline
 
 some agents are designed to work together in a pipeline, each stage handing its output to the next as a handoff:
@@ -76,7 +83,7 @@ some agents are designed to work together in a pipeline, each stage handing its 
 ```mermaid
 %%{init: {"flowchart": {"subGraphTitleMargin": {"top": 12, "bottom": 6}}}}%%
 flowchart LR
-  subgraph find[find]
+  subgraph research[research]
     investigator["`**investigator**
     *codebase evidence*`"]
     researcher["`**researcher**
@@ -113,14 +120,14 @@ flowchart LR
   tester --> reviewer
   reviewer --> documenter
 
-  style find stroke-dasharray: 5 5
+  style research stroke-dasharray: 5 5
   style plan stroke-dasharray: 5 5
   style build stroke-dasharray: 5 5
 ```
 
 reviewer may loop back to whichever build agent produced the code, until it approves, before handing off to documenter.
 
-other agents exist outside this shape too, like the meta ones that maintain this canon, or future one-offs built for a specific job.
+other agents exist outside this shape too, like the meta ones that maintain this canon, the devops ones that draft work items and release notes on their own, or future one-offs built for a specific job.
 
 ### skills
 
@@ -147,9 +154,9 @@ copy the agent or skill you want straight into your project's own agent/skill di
 
 a few things are hephaestus-shaped rather than harness-agnostic, and won't survive the trip elsewhere unforged:
 
-- **frontmatter** — fields like `tier`, `tools`, and `skills` follow hephaestus's own schema, documented in [`skills/hephaestus/`](skills/hephaestus/). a different harness will want its own shape here.
-- **the `{{output}}` token** — hephaestus agents write their output (handoffs, research, decisions, plans) to a directory resolved at forge time. replace the token with a directory of my choosing.
-- **the `{{skills}}` token** — hephaestus expands this at forge time into the listed skills' content. replace it with your own references or inline the skill yourself.
+- **frontmatter**: fields like `tier`, `tools`, and `skills` follow hephaestus's own schema, documented in [`skills/hephaestus/`](skills/hephaestus/). a different harness will want its own shape here.
+- **the `{{output}}` token**: hephaestus agents write their output (handoffs, research, decisions, plans) to a directory resolved at forge time. replace the token with a directory of my choosing.
+- **the `{{skills}}` token**: hephaestus expands this at forge time into the listed skills' content. replace it with your own references or inline the skill yourself.
 
 ## 🚪 contributing
 
